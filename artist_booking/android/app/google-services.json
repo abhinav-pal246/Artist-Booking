@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "561255197950",
+    "project_id": "artist-booking-app-52f95",
+    "storage_bucket": "artist-booking-app-52f95.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561255197950:android:eab4b7b25c36bf020549af",
+        "android_client_info": {
+          "package_name": "com.example.artist_booking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyTWYsQlrsCl-aY8tZs7Ex9Rv_B7wHe5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
