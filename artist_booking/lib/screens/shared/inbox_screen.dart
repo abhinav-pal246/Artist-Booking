@@ -58,7 +58,7 @@ class InboxScreen extends StatelessWidget {
                 child: Text(
                   'Error: ${snap.error}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.red),
+                  style: TextStyle(color: Colors.grey.shade700),
                 ),
               ),
             );
@@ -71,7 +71,7 @@ class InboxScreen extends StatelessWidget {
                 child: Text(
                   'No messages yet.\nTap a profile and start a conversation.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey[600]),
+                  style: TextStyle(color: Colors.grey.shade600),
                 ),
               ),
             );
@@ -87,13 +87,11 @@ class InboxScreen extends StatelessWidget {
               final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
               return ListTile(
                 leading: CircleAvatar(
-                  backgroundColor: Colors.deepPurple.withValues(alpha: 0.15),
+                  backgroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   child: Text(
                     initial,
-                    style: const TextStyle(
-                      color: Colors.deepPurple,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
                 title: Text(
@@ -104,10 +102,11 @@ class InboxScreen extends StatelessWidget {
                   last.isEmpty ? 'No messages yet' : last,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: Colors.grey.shade700),
                 ),
                 trailing: Text(
                   _formatTime(ts),
-                  style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
                 ),
                 onTap: () {
                   // Read other uid is captured for completeness; not used inside ChatScreen.

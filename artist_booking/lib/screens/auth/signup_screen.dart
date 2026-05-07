@@ -21,15 +21,12 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _googleLoading = false;
   final _auth = AuthService();
 
-  Color get _color =>
-      widget.role == 'organizer' ? Colors.deepPurple : Colors.orange;
-
   void _goToHome() {
     Widget home;
     if (widget.role == 'organizer') {
-      home = OrganizerHome();
+      home = const OrganizerHome();
     } else {
-      home = ArtistHome();
+      home = const ArtistHome();
     }
     Navigator.pushAndRemoveUntil(
       context,
@@ -51,11 +48,12 @@ class _SignupScreenState extends State<SignupScreen> {
       if (!mounted) return;
       _goToHome();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.toString())),
       );
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -75,11 +73,12 @@ class _SignupScreenState extends State<SignupScreen> {
       if (!mounted) return;
       _goToHome();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.toString())),
       );
     } finally {
-      setState(() => _googleLoading = false);
+      if (mounted) setState(() => _googleLoading = false);
     }
   }
 
@@ -94,13 +93,12 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 40),
+              const SizedBox(height: 32),
               TextFormField(
                 controller: _nameCtrl,
                 decoration: const InputDecoration(
                   labelText: 'Full Name',
-                  prefixIcon: Icon(Icons.person),
-                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.person_outline),
                 ),
                 validator: (v) => v!.isEmpty ? 'Enter name' : null,
               ),
@@ -109,8 +107,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: _emailCtrl,
                 decoration: const InputDecoration(
                   labelText: 'Email',
-                  prefixIcon: Icon(Icons.email),
-                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.email_outlined),
                 ),
                 validator: (v) => v!.isEmpty ? 'Enter email' : null,
               ),
@@ -120,8 +117,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Password',
-                  prefixIcon: Icon(Icons.lock),
-                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.lock_outline),
                 ),
                 validator: (v) => v!.length < 6 ? 'Min 6 characters' : null,
               ),
@@ -130,17 +126,16 @@ class _SignupScreenState extends State<SignupScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _loading ? null : _signup,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _color,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
                   child: _loading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text(
-                          'Create Account',
-                          style: TextStyle(fontSize: 16),
-                        ),
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Text('Create Account'),
                 ),
               ),
               const SizedBox(height: 20),
@@ -151,7 +146,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       'OR',
-                      style: TextStyle(color: Colors.grey[600]),
+                      style: TextStyle(color: Colors.grey.shade600),
                     ),
                   ),
                   const Expanded(child: Divider()),
@@ -170,19 +165,12 @@ class _SignupScreenState extends State<SignupScreen> {
                         )
                       : Image.network(
                           'https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg',
-                          height: 24,
-                          width: 24,
-                          errorBuilder: (_, __, ___) =>
-                              const Icon(Icons.g_mobiledata, size: 24),
+                          height: 20,
+                          width: 20,
+                          errorBuilder: (_, _, _) =>
+                              const Icon(Icons.g_mobiledata, size: 20),
                         ),
-                  label: const Text(
-                    'Continue with Google',
-                    style: TextStyle(fontSize: 16),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: BorderSide(color: Colors.grey[400]!),
-                  ),
+                  label: const Text('Continue with Google'),
                 ),
               ),
             ],

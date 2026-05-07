@@ -43,7 +43,7 @@ class _ChatScreenState extends State<ChatScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.toString())),
       );
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -88,9 +88,9 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Text(
-                        'Say hi 👋\nDiscuss event date, venue, and rate.',
+                        'Say hi.\nDiscuss event date, venue, and rate.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey[600]),
+                        style: TextStyle(color: Colors.grey.shade600),
                       ),
                     ),
                   );
@@ -122,15 +122,16 @@ class _ChatScreenState extends State<ChatScreen> {
                           maxWidth: MediaQuery.of(context).size.width * 0.75,
                         ),
                         decoration: BoxDecoration(
-                          color: mine
-                              ? Colors.deepPurple
-                              : Colors.grey[200],
+                          color: mine ? Colors.black : Colors.grey.shade100,
                           borderRadius: BorderRadius.only(
                             topLeft: const Radius.circular(16),
                             topRight: const Radius.circular(16),
                             bottomLeft: Radius.circular(mine ? 16 : 4),
                             bottomRight: Radius.circular(mine ? 4 : 16),
                           ),
+                          border: mine
+                              ? null
+                              : Border.all(color: Colors.grey.shade300),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +149,7 @@ class _ChatScreenState extends State<ChatScreen> {
                               style: TextStyle(
                                 color: mine
                                     ? Colors.white70
-                                    : Colors.grey[600],
+                                    : Colors.grey.shade600,
                                 fontSize: 10,
                               ),
                             ),
@@ -167,7 +168,7 @@ class _ChatScreenState extends State<ChatScreen> {
               padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
               decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border(top: BorderSide(color: Colors.grey[300]!)),
+                border: Border(top: BorderSide(color: Colors.grey.shade200)),
               ),
               child: Row(
                 children: [
@@ -185,11 +186,18 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide(color: Colors.grey[300]!),
+                          borderSide: BorderSide(color: Colors.grey.shade300),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide(color: Colors.grey[300]!),
+                          borderSide: BorderSide(color: Colors.grey.shade300),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: const BorderSide(
+                            color: Colors.black,
+                            width: 1.5,
+                          ),
                         ),
                       ),
                       onSubmitted: (_) => _send(),
@@ -202,7 +210,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.send, color: Colors.deepPurple),
+                        : const Icon(Icons.send, color: Colors.black),
                     onPressed: _sending ? null : _send,
                   ),
                 ],

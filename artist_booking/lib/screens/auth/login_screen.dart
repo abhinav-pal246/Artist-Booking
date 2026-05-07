@@ -21,15 +21,12 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscure = true;
   final _auth = AuthService();
 
-  Color get _color =>
-      widget.role == 'organizer' ? Colors.deepPurple : Colors.orange;
-
   void _goToHome() {
     Widget home;
     if (widget.role == 'organizer') {
-      home = OrganizerHome();
+      home = const OrganizerHome();
     } else {
-      home = ArtistHome();
+      home = const ArtistHome();
     }
     Navigator.pushAndRemoveUntil(
       context,
@@ -55,11 +52,12 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       _goToHome();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.toString())),
       );
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -79,11 +77,12 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       _goToHome();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.toString())),
       );
     } finally {
-      setState(() => _googleLoading = false);
+      if (mounted) setState(() => _googleLoading = false);
     }
   }
 
@@ -103,16 +102,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 widget.role == 'organizer'
                     ? Icons.business_center
                     : Icons.mic_external_on,
-                size: 64,
-                color: _color,
+                size: 56,
+                color: Colors.black,
               ),
               const SizedBox(height: 32),
               TextFormField(
                 controller: _emailCtrl,
                 decoration: const InputDecoration(
                   labelText: 'Email',
-                  prefixIcon: Icon(Icons.email),
-                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.email_outlined),
                 ),
                 validator: (v) => v!.isEmpty ? 'Enter email' : null,
               ),
@@ -122,11 +120,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 obscureText: _obscure,
                 decoration: InputDecoration(
                   labelText: 'Password',
-                  prefixIcon: const Icon(Icons.lock),
-                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscure ? Icons.visibility : Icons.visibility_off,
+                      _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                     ),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
@@ -138,14 +135,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _loading ? null : _login,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _color,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
                   child: _loading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Login', style: TextStyle(fontSize: 16)),
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Text('Login'),
                 ),
               ),
               const SizedBox(height: 20),
@@ -156,7 +155,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       'OR',
-                      style: TextStyle(color: Colors.grey[600]),
+                      style: TextStyle(color: Colors.grey.shade600),
                     ),
                   ),
                   const Expanded(child: Divider()),
@@ -175,19 +174,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         )
                       : Image.network(
                           'https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg',
-                          height: 24,
-                          width: 24,
-                          errorBuilder: (_, __, ___) =>
-                              const Icon(Icons.g_mobiledata, size: 24),
+                          height: 20,
+                          width: 20,
+                          errorBuilder: (_, _, _) =>
+                              const Icon(Icons.g_mobiledata, size: 20),
                         ),
-                  label: const Text(
-                    'Continue with Google',
-                    style: TextStyle(fontSize: 16),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: BorderSide(color: Colors.grey[400]!),
-                  ),
+                  label: const Text('Continue with Google'),
                 ),
               ),
               const SizedBox(height: 16),
@@ -198,10 +190,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     builder: (_) => SignupScreen(role: widget.role),
                   ),
                 ),
-                child: Text(
-                  "Don't have an account? Sign Up",
-                  style: TextStyle(color: _color),
-                ),
+                child: const Text("Don't have an account? Sign Up"),
               ),
             ],
           ),

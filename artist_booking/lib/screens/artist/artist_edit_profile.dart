@@ -75,16 +75,13 @@ class _ArtistEditProfileScreenState extends State<ArtistEditProfileScreen> {
       });
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Profile saved'),
-          backgroundColor: Colors.green,
-        ),
+        const SnackBar(content: Text('Profile saved')),
       );
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
+        SnackBar(content: Text(e.toString())),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -209,19 +206,16 @@ class _ArtistEditProfileScreenState extends State<ArtistEditProfileScreen> {
                     const SizedBox(height: 28),
                     ElevatedButton(
                       onPressed: _saving ? null : _save,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                      ),
                       child: _saving
-                          ? const CircularProgressIndicator(
-                              color: Colors.white,
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
                             )
-                          : const Text(
-                              'Save Profile',
-                              style: TextStyle(fontSize: 16),
-                            ),
+                          : const Text('Save Profile'),
                     ),
                   ],
                 ),

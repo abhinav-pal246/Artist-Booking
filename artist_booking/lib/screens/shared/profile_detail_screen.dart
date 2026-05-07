@@ -36,9 +36,7 @@ class ProfileDetailScreen extends StatelessWidget {
         ),
       );
     } catch (e) {
-      scaffold.showSnackBar(
-        SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
-      );
+      scaffold.showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 
@@ -49,7 +47,7 @@ class ProfileDetailScreen extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: Colors.grey[700]),
+          Icon(icon, size: 20, color: Colors.grey.shade700),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -57,7 +55,7 @@ class ProfileDetailScreen extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                 ),
                 const SizedBox(height: 2),
                 Text(value, style: const TextStyle(fontSize: 16)),
@@ -71,7 +69,6 @@ class ProfileDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = _isArtist ? Colors.orange : Colors.deepPurple;
     final initial = _displayName.isNotEmpty
         ? _displayName[0].toUpperCase()
         : '?';
@@ -111,13 +108,13 @@ class ProfileDetailScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 44,
-                    backgroundColor: accent.withValues(alpha: 0.15),
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
                     child: Text(
                       initial,
-                      style: TextStyle(
-                        fontSize: 36,
+                      style: const TextStyle(
+                        fontSize: 32,
                         fontWeight: FontWeight.bold,
-                        color: accent,
                       ),
                     ),
                   ),
@@ -129,9 +126,13 @@ class ProfileDetailScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+                  const SizedBox(height: 2),
                   Text(
                     _isArtist ? 'Artist' : 'Organizer',
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(
+                      color: Colors.grey.shade600,
+                      letterSpacing: 0.5,
+                    ),
                   ),
                 ],
               ),
@@ -143,16 +144,8 @@ class ProfileDetailScreen extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () => _openChat(context),
-                icon: const Icon(Icons.chat_bubble_outline),
-                label: const Text(
-                  'Message for booking',
-                  style: TextStyle(fontSize: 16),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: accent,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
+                icon: const Icon(Icons.chat_bubble_outline, size: 20),
+                label: const Text('Message for booking'),
               ),
             ),
           ],

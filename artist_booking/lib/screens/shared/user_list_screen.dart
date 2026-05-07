@@ -34,7 +34,6 @@ class UserListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chat = ChatService();
-    final accent = role == 'artist' ? Colors.orange : Colors.deepPurple;
 
     return StreamBuilder<List<Map<String, dynamic>>>(
       stream: chat.streamUsersByRole(role),
@@ -69,21 +68,20 @@ class UserListScreen extends StatelessWidget {
             final name = _displayName(u);
             final sub = _subtitle(u);
             return Card(
-              elevation: 1,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 8,
                 ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 leading: CircleAvatar(
-                  backgroundColor: accent.withValues(alpha: 0.15),
+                  backgroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   child: Text(
                     name.isNotEmpty ? name[0].toUpperCase() : '?',
-                    style: TextStyle(
-                      color: accent,
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -92,8 +90,16 @@ class UserListScreen extends StatelessWidget {
                   name,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-                subtitle: sub.isEmpty ? null : Text(sub),
-                trailing: const Icon(Icons.chevron_right),
+                subtitle: sub.isEmpty
+                    ? null
+                    : Text(
+                        sub,
+                        style: TextStyle(color: Colors.grey.shade700),
+                      ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: Colors.grey.shade500,
+                ),
                 onTap: () {
                   Navigator.push(
                     context,
