@@ -92,5 +92,21 @@ class AuthService {
     return doc.data()?['role'];
   }
 
+  Future<Map<String, dynamic>?> getProfile() async {
+    final user = _auth.currentUser;
+    if (user == null) return null;
+    final doc = await _db.collection('users').doc(user.uid).get();
+    return doc.data();
+  }
+
+  Future<void> updateProfile(Map<String, dynamic> data) async {
+    final user = _auth.currentUser;
+    if (user == null) throw Exception('Not signed in');
+    await _db.collection('users').doc(user.uid).set(
+      {...data, 'updatedAt': FieldValue.serverTimestamp()},
+      SetOptions(merge: true),
+    );
+  }
+
   User? get currentUser => _auth.currentUser;
 }
